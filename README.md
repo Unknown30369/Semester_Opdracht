@@ -25,16 +25,3 @@ en zal het een waarschuwing geven, bij PRESENT gebeurt er niets.
 
 
 
-
-###### How to run it
-
-
-
-
-
-
-
-###### Process \& reflection
-
-
-
