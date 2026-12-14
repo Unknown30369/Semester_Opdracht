@@ -1,0 +1,500 @@
+[
+    {
+        "id": "ce612ee49139db31",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b20956be9dd614ad",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM7",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "String",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "5abd405660155166",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "9ba2137f6bcdf57f",
+        "type": "ui_tab",
+        "name": "studdy buddy",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c7c03521cf589207",
+        "type": "ui_group",
+        "name": "study monitor",
+        "tab": "9ba2137f6bcdf57f",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c37587ced1dca5f0",
+        "type": "serial in",
+        "z": "ce612ee49139db31",
+        "name": "",
+        "serial": "b20956be9dd614ad",
+        "x": 50,
+        "y": 360,
+        "wires": [
+            [
+                "99c9d63db9ad422b"
+            ]
+        ]
+    },
+    {
+        "id": "9f346c59d2157cc4",
+        "type": "debug",
+        "z": "ce612ee49139db31",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "99c9d63db9ad422b",
+        "type": "function",
+        "z": "ce612ee49139db31",
+        "name": "study buddy data",
+        "func": "\nlet data = msg.payload.toString().trim();\n\nif (data.startsWith(\"distance,\")) {\n    return null;\n}\n\nlet values = data.split(\",\");\n\nif (values.length !== 5) {\n    return null;\n}\n\nmsg.payload = {\n    distance: Number(values[0]),\n    posture: values[1],\n    phone: values[2],\n    focused: Number(values[3]) === 1,\n    warning: Number(values[4]) === 1\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 150,
+        "y": 440,
+        "wires": [
+            [
+                "2e52ad1a0ce8432d",
+                "9f346c59d2157cc4",
+                "d372b7373cf19146",
+                "bba1c2a8af3c6a74",
+                "acf8a88844ac441a"
+            ]
+        ]
+    },
+    {
+        "id": "23801fc1199f882a",
+        "type": "ui_gauge",
+        "z": "ce612ee49139db31",
+        "name": "",
+        "group": "c7c03521cf589207",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "zit afstand",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#1be600",
+            "#8a8b74"
+        ],
+        "seg1": "35",
+        "seg2": "45",
+        "diff": false,
+        "className": "",
+        "x": 570,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ab8bf0fd988e923e",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "houding status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 580,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "b5dbc086a62bb97d",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "gsm status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 570,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "2fd41251feb0d51f",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "studie status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 570,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "2e52ad1a0ce8432d",
+        "type": "function",
+        "z": "ce612ee49139db31",
+        "name": "function 1",
+        "func": "const data = msg.payload;\n\nreturn [\n    { payload: data.distance },\n    { payload: data.posture },\n    { payload: data.phone },\n    { payload: data.focused ? \"FOCUSED\" : \"NOT FOCUSED\" },\n    { payload: data.warning ? \"WARNING ACTIVE\" : \"NORMAL\" }\n];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 440,
+        "wires": [
+            [
+                "23801fc1199f882a"
+            ],
+            [
+                "ab8bf0fd988e923e"
+            ],
+            [
+                "b5dbc086a62bb97d"
+            ],
+            [
+                "2fd41251feb0d51f"
+            ],
+            [
+                "38fbdd4b3523d75b"
+            ]
+        ]
+    },
+    {
+        "id": "38fbdd4b3523d75b",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "warning",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 560,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "d372b7373cf19146",
+        "type": "function",
+        "z": "ce612ee49139db31",
+        "name": "gefocust studeren tracker",
+        "func": "let focused = msg.payload.focused;\n\nlet now = Date.now();\n\nlet total = context.get(\"totalFocusedTime\") || 0;\nlet lastTime = context.get(\"lastTime\") || now;\nlet wasFocused = context.get(\"wasFocused\") || false;\n\nif (wasFocused) {\n    total += now - lastTime;\n}\n\ncontext.set(\"totalFocusedTime\", total);\ncontext.set(\"lastTime\", now);\ncontext.set(\"wasFocused\", focused);\n\nlet seconds = Math.floor(total / 1000);\n\nlet hours = Math.floor(seconds / 3600);\nlet minutes = Math.floor((seconds % 3600) / 60);\nlet remainingSeconds = seconds % 60;\n\nmsg.payload =\n    String(hours).padStart(2, \"0\") + \":\" +\n    String(minutes).padStart(2, \"0\") + \":\" +\n    String(remainingSeconds).padStart(2, \"0\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 290,
+        "y": 600,
+        "wires": [
+            [
+                "fe33549086043baa"
+            ]
+        ]
+    },
+    {
+        "id": "fe33549086043baa",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Totale tijd gefocust gestudeerd",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 570,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "bba1c2a8af3c6a74",
+        "type": "function",
+        "z": "ce612ee49139db31",
+        "name": "total active time",
+        "func": "let now = Date.now();\n\nlet startTime = context.get(\"startTime\");\n\nif (!startTime) {\n    startTime = now;\n    context.set(\"startTime\", startTime);\n}\n\nlet elapsed = now - startTime;\n\nlet seconds = Math.floor(elapsed / 1000);\nlet hours = Math.floor(seconds / 3600);\nlet minutes = Math.floor((seconds % 3600) / 60);\nlet remaining = seconds % 60;\n\nmsg.payload =\n    String(hours).padStart(2, \"0\") + \":\" +\n    String(minutes).padStart(2, \"0\") + \":\" +\n    String(remaining).padStart(2, \"0\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 640,
+        "wires": [
+            [
+                "5404e8be97f04920"
+            ]
+        ]
+    },
+    {
+        "id": "5404e8be97f04920",
+        "type": "ui_text",
+        "z": "ce612ee49139db31",
+        "group": "c7c03521cf589207",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Totale tijd",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 500,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "acf8a88844ac441a",
+        "type": "function",
+        "z": "ce612ee49139db31",
+        "name": "study time chart",
+        "func": "let now = Date.now();\nlet focused = Boolean(msg.payload.focused);\n\nlet activeMs = context.get(\"activeMs\") || 0;\nlet focusedMs = context.get(\"focusedMs\") || 0;\nlet lastTime = context.get(\"lastTime\");\nlet wasFocused = context.get(\"wasFocused\") || false;\n\nif (lastTime !== undefined) {\n    let elapsed = now - lastTime;\n\n    activeMs += elapsed;\n\n    if (wasFocused) {\n        focusedMs += elapsed;\n    }\n}\n\ncontext.set(\"activeMs\", activeMs);\ncontext.set(\"focusedMs\", focusedMs);\ncontext.set(\"lastTime\", now);\ncontext.set(\"wasFocused\", focused);\n\nlet activeMinutes = activeMs / 60000;\nlet focusedMinutes = focusedMs / 60000;\n\nreturn [[\n    {\n        topic: \"Total Active Time\",\n        payload: Number(activeMinutes.toFixed(2))\n    },\n    {\n        topic: \"Focused Study Time\",\n        payload: Number(focusedMinutes.toFixed(2))\n    }\n]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 680,
+        "wires": [
+            [
+                "383a4c42c4729206"
+            ]
+        ]
+    },
+    {
+        "id": "383a4c42c4729206",
+        "type": "ui_chart",
+        "z": "ce612ee49139db31",
+        "name": "",
+        "group": "c7c03521cf589207",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "label": "studie tracker",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 520,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ebc0c55fdf3a3e8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.1.1",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
